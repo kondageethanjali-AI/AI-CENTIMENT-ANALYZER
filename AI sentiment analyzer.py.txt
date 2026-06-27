@@ -1,0 +1,22 @@
+from textblob import TextBlob
+
+print("=== AI Sentiment Analyzer ===")
+
+while True:
+    text = input("\nEnter a sentence (or type 'exit'): ")
+
+    if text.lower() == "exit":
+        print("Thank you!")
+        break
+
+    analysis = TextBlob(text)
+    polarity = analysis.sentiment.polarity
+
+    print(f"\nPolarity Score: {polarity}")
+
+    if polarity > 0:
+        print("😊 Positive Sentiment")
+    elif polarity < 0:
+        print("😔 Negative Sentiment")
+    else:
+        print("😐 Neutral Sentiment")
